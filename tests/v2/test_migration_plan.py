@@ -211,14 +211,16 @@ def test_dry_run_issues_no_writes_and_creates_no_backup(monkeypatch, capsys, tmp
     coll = FakeCollection([doc(ObjectId(), [USERS[0].email], title="one")])
     _patch_main_environment(monkeypatch, coll)
     monkeypatch.chdir(tmp_path)
-    before = set(os.listdir("/tmp"))
+    backup = tmp_path / "assigned_to_backup_test.json"
+    monkeypatch.setattr(mig, "default_backup_path", lambda: str(backup))
+    before = set(os.listdir(tmp_path))
     code = mig.main([])
     out = capsys.readouterr().out
     assert code == 0
     assert coll.writes() == []
     assert "total=1 unchanged=0 to_update=1 unresolved=0" in out
     assert "dry run" in out
-    assert not [f for f in set(os.listdir("/tmp")) - before if f.startswith("assigned_to_backup_")]
+    assert not [f for f in set(os.listdir(tmp_path)) - before if f.startswith("assigned_to_backup_")]
 
 
 def test_unresolved_gives_exit_code_1(monkeypatch, capsys):

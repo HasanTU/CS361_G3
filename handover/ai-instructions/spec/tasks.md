@@ -295,7 +295,7 @@ To run one file, append its path, for example `uv run --with-requirements requir
     - **STOP AND REPORT** if any test still fails, with the test name and the failure output. Do not change the test to make it pass
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 2.12, 2.13, 2.14, 2.15_
 
-  - [ ] 3.19 Verify preservation tests still pass
+- [x] 3.19 Verify preservation tests still pass
     - **Property 2: Preservation** - Legitimate requests behave as before
     - **IMPORTANT**: Re-run the SAME tests from task 2. Do NOT write new tests and do NOT edit `tests/v2/test_preservation.py`
     - Run: `uv run --with-requirements requirements-dev.txt pytest -q tests/v2/test_preservation.py`
@@ -303,7 +303,7 @@ To run one file, append its path, for example `uv run --with-requirements requir
     - **STOP AND REPORT** if any test fails. The only allowed behavior differences are the four listed in design.md, section "Intentional differences that are not regressions". If a failure matches one of them, report it to the user before changing the test
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15, 3.17_
 
-- [ ] 4. Checkpoint - Ensure all tests pass
+- [x] 4. Checkpoint - Ensure all tests pass
   - Run the full suite: `uv run --with-requirements requirements-dev.txt pytest -q`. Every test must pass
   - Run `grep -rn "_decode_jwt_payload\|_parse_auth\|KNOWN_USER_ALIASES\|AUTH_DEBUG\|mock_signature\|_synthesize_test_token\|admin1234\|Internal server error: " backend_v2/`. It must print nothing
   - Run `git status --short` and check that changed and new files are limited to: `backend_v2/shared/auth/` (new), `backend_v2/shared/domain/directory_user.py` (new), `backend_v2/shared/domain/__init__.py`, `backend_v2/shared/domain/document.py`, `backend_v2/shared/ports/user_directory.py` (new), `backend_v2/shared/ports/__init__.py`, `backend_v2/shared/ports/document_repository.py`, `backend_v2/shared/adapters/cognito_user_directory.py` (new), `backend_v2/shared/adapters/__init__.py`, `backend_v2/shared/adapters/mongo_document_repository.py`, `backend_v2/functions/*/handler.py`, `backend_v2/functions/*/use_cases.py`, `backend_v2/README.md`, `aws_deploy/deploy_v2.py`, `scripts/migrate_assigned_to_sub.py` (new), `tests/v2/` (new), `requirements-dev.txt` (new), `pytest.ini` (new). If anything else changed, stop and report. Delete stray `__pycache__` only if git shows it (it is ignored, so it should not appear)

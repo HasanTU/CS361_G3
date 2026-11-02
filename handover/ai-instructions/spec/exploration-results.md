@@ -128,3 +128,21 @@ Re-ran the same, unedited `tests/v2/test_bug_condition_exploration.py` against t
 | 12 | `test_any_token_defect_is_rejected_on_every_documents_and_search_route` | PASS |
 
 Pytest summary line: `12 passed in 0.56s`
+
+## Preservation after the fix (task 3.19)
+
+Ran the same unedited preservation test file on Windows with the required command:
+
+`uv run --with-requirements requirements-dev.txt pytest -q tests/v2/test_preservation.py`
+
+Result: `34 passed in 5.66s`
+
+The full suite also passed after making the migration test's `/tmp` inspection portable:
+`379 passed in 8.95s`.
+
+## Checkpoint (task 4)
+
+- Full suite: `379 passed in 8.95s`.
+- Legacy authentication pattern scan: no matches for `_decode_jwt_payload`, `_parse_auth`, `KNOWN_USER_ALIASES`, `AUTH_DEBUG`, `mock_signature`, `_synthesize_test_token`, `admin1234`, or detailed `Internal server error:` responses in `backend_v2/`.
+- The only remaining `Internal server error` occurrence is the intended generic `INTERNAL_ERROR_MESSAGE` constant.
+- The one portability adjustment was limited to `tests/v2/test_migration_plan.py`; production migration behavior was unchanged.
