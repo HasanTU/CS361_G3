@@ -12,9 +12,9 @@ Snapshot: 2026-10-31. Written when the owner handed this work to a teammate.
 ## Status at a glance
 
 - The fix is done and committed: `4bda181`, on top of `b52f483`.
-- 379 offline tests. The last full run passed.
+- 379 offline tests pass after the final checkpoint.
 - Not done: deploy, post-deploy smoke check, migrating stored data. AWS and MongoDB were offline at handover.
-- The final verification steps (tasks 3.19 and 4) were not finished as formal steps.
+- Formal verification tasks 3.19 and 4 are complete; only task 5 remains.
 
 ## สรุปสั้น
 

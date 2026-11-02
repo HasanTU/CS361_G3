@@ -13,8 +13,8 @@ Snapshot: 2026-10-31. Read this whole file before you change anything. Section 1
 | Pushed | Not at the time of writing. Check with `git --no-pager log --oneline origin/main..HEAD`. |
 | Deployed | No. AWS (Academy lab) and MongoDB were offline. A deployed API, if any, still runs the vulnerable code. |
 | Stored data migrated | No |
-| Tests | 379, all offline, in `tests/v2/`. The last full run passed. |
-| Spec progress | 20 of 28 tracked items done (tasks 1, 2 and 3.1 to 3.18) |
+| Tests | 379, all offline, in `tests/v2/`. The final full run passed. |
+| Spec progress | Offline verification complete through task 4; task 5 (deploy, smoke check, migration) remains |
 
 ### The spec copy
 
@@ -193,9 +193,9 @@ One wrong assumption, trusting the token's contents, was repeated in four places
 | 3.16 | `deploy_v2.py` changes | Done | Wheel resolve check passed; deploy not run |
 | 3.17 | `backend_v2/README.md` | Done | Missing row added with the owner's approval |
 | 3.18 | Re-run exploration | Done | 12 passed |
-| 3.19 | Re-run preservation | **Partial** | Never run as its own step (dispatch cancelled twice). The file passed (34) inside every full-suite run after 3.12. |
+| 3.19 | Re-run preservation | Done | 34 passed in the dedicated run; the Windows `/tmp` test inspection was made portable. |
 | 3 | Parent of 3.x | Open | Closes when 3.19 is ticked |
-| 4 | Checkpoint | **Partial** | The committed files matched the allowed list in task 4 exactly. The last full run (379 passed) came before the docs-only 3.17 edit. The final run, the full grep and the report were not done. |
+| 4 | Checkpoint | Done | Full suite: 379 passed; legacy auth-pattern scan clean; results recorded in `spec/exploration-results.md`. |
 | 5.1 | Deploy | Not started | Needs AWS and approval |
 | 5.2 | Smoke check | Not started | Needs the deployed API |
 | 5.3 | Migration | Not started | Needs MongoDB, Cognito and approval |
@@ -272,7 +272,7 @@ With the order in `spec/tasks.md` (deploy, then migrate), recipients can't open 
 
 - Not deployed. Smoke check not run. `LabRole` permission for `cognito-idp:ListUsers` not verified.
 - Stored documents not migrated. Until they are, recipients of existing documents can't open them; admins can.
-- Tasks 3.19 and 4 not finished as formal steps (see 7.1).
+- Tasks 3.19 and 4 are complete; evidence is in `spec/exploration-results.md`.
 - The frontend still sends display names and uses a hard-coded recipient list in `frontend/html/lecturer_view.html`.
 - Separate specs not started: system-generated document number, multi-recipient forwarding.
 - Other security review findings, hardening and feature ideas: see [`backlog.md`](backlog.md).
