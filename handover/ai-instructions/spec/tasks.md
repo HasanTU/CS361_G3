@@ -116,7 +116,7 @@ To run one file, append its path, for example `uv run --with-requirements requir
   - Mark task complete when the tests are written, run, and passing on unfixed code
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15, 3.17_
 
-- [ ] 3. Fix for unverified tokens, heuristic admin roles, fail-open login and name-based document access in backend_v2
+- [x] 3. Fix for unverified tokens, heuristic admin roles, fail-open login and name-based document access in backend_v2
 
   - [x] 3.1 Create the shared auth errors and `Caller` type
     - Create `backend_v2/shared/auth/errors.py` with constants `AUTH_REQUIRED_MESSAGE = "Authentication is required"`, `INVALID_TOKEN_MESSAGE = "Invalid authentication token"`, `SERVICE_UNAVAILABLE_MESSAGE = "Authentication service is unavailable"`, `INTERNAL_ERROR_MESSAGE = "Internal server error"`, and classes `AuthenticationError(PermissionError)` and `AuthServiceUnavailableError(Exception)`

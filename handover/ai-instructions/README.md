@@ -194,7 +194,7 @@ One wrong assumption, trusting the token's contents, was repeated in four places
 | 3.17 | `backend_v2/README.md` | Done | Missing row added with the owner's approval |
 | 3.18 | Re-run exploration | Done | 12 passed |
 | 3.19 | Re-run preservation | Done | 34 passed in the dedicated run; the Windows `/tmp` test inspection was made portable. |
-| 3 | Parent of 3.x | Open | Closes when 3.19 is ticked |
+| 3 | Parent of 3.x | Done | Closed after 3.19 and 4 verified |
 | 4 | Checkpoint | Done | Full suite: 379 passed; legacy auth-pattern scan clean; results recorded in `spec/exploration-results.md`. |
 | 5.1 | Deploy | Not started | Needs AWS and approval |
 | 5.2 | Smoke check | Not started | Needs the deployed API |
