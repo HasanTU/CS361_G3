@@ -89,65 +89,73 @@ documents) or `loadtest03@example.com` (user, sees only the documents assigned t
 
 ## Step 3: Run the load test (in class)
 
-Script: [`locustfile.py`](locustfile.py). Locust must be installed (`locust --version`).
+> **Class ground rules:** your own API URL only; test accounts only; 80% reads and
+> 20% writes; no uploads, no deletes, no paid APIs; **max 80 users, 2 minutes per step**;
+> stop as soon as you cross your line. The scripts follow these rules.
+
+### What the test does: one staff flow
+
+Every simulated user is a **staff member** (admin test account `loadtest01`/`02`). It
+logs in once, then repeats these three actions with 1–3 s of "thinking" between them:
+
+| Action | Type | Share | Endpoint |
+|---|---|---|---|
+| View the document list | read (list page) | 40% | `GET /api/v1/documents`: returns **all** documents |
+| Open one document | read (detail page) | 40% | `GET /api/v1/documents/<id>` |
+| Edit a document's sender and date | write | 20% | `PATCH /api/v1/documents/<id>` with JSON, on `[LOADTEST]` documents only |
+
+That's 80% reads and 20% writes. Nothing is uploaded or deleted, and real documents are
+only read, never changed. Login (`POST /api/v1/auth/login`) happens once per user and
+shows up separately in the results.
+
+### Option A: baseline + all steps, compared automatically (recommended)
 
 Use the **API URL**, not the website URL. `monitoring.py check` and `deploy_v2.py`
 both print it:
 
 ```bash
+python3 aws_deploy/run_loadtest.py --host https://<api-id>.execute-api.us-east-1.amazonaws.com
+```
+
+It runs these steps, 2 minutes each (about 10 minutes in total):
+
+| Step | Users | Ramp up | Purpose |
+|---|---|---|---|
+| warmup (30 s) | 2 | 2 | wakes the Lambdas so cold starts (6–13 s) don't spoil the baseline; not counted |
+| baseline | 1 | 1 | best-case speed with no load: what everything is compared to (the line never stops it) |
+| step1 | 10 | 2 | light load |
+| step2 | 20 | 4 | |
+| step3 | 40 | 5 | |
+| step4 | 80 (max) | 10 | |
+
+**Your line:** a load step (step1–4) stops **immediately**, and no bigger step runs,
+if failures go above **1%** or p95 goes above **5000 ms**, once the step has at least
+20 requests. Change it with `--line-fail-pct` and
+`--line-p95-ms`. Run only some steps with, for example,
+`--steps baseline,step1,step2`.
+
+At the end it prints, and saves to `results/<date-time>/summary.md`:
+- one row per step: requests/s, p50, p95, max, fail %, and **p95 vs baseline** (for
+  example `3.2x` means 3.2 times slower than with 1 user);
+- p95 per endpoint per step, which shows *which* action degrades first;
+- whether and where the line was crossed.
+
+The same folder has Locust's CSVs for each step. Paste `summary.md` into your report.
+
+### Option B: by hand, with live graphs
+
+```bash
 locust -f aws_deploy/locustfile.py --host https://<api-id>.execute-api.us-east-1.amazonaws.com
 ```
 
-Open **http://localhost:8089**, enter the **number of users** and the **ramp up**
-(users started per second), then press **Start**.
+Open **http://localhost:8089**, enter the **number of users** and the **ramp up**,
+press **Start**, and open the **Charts** tab. Use the same steps as the table above
+(1 user first as the baseline), 2 minutes each, and stop yourself when you cross your
+line. Save each step's numbers from the **Download Data** tab.
 
-> **Class ground rules:** your own API URL only; test accounts only; about 80% reads and
-> 20% writes; no uploads, no deletes, no paid APIs; **max 80 users, 2 minutes per step**;
-> stop as soon as you cross your line. The locustfile already follows these rules.
+You can also run Option A and keep the CloudWatch dashboard open at the same time.
 
-Step up and watch the CloudWatch dashboard at each step:
-
-| Step | Users | Ramp up | Run for |
-|---|---|---|---|
-| 1. warm-up | 10 | 2 | 2 min |
-| 2 | 20 | 4 | 2 min |
-| 3 | 40 | 5 | 2 min |
-| 4 | 80 (max) | 10 | 2 min, or stop earlier if errors start or latency jumps |
-
-What each simulated user does:
-- Logs in once with a load-test account. Admins (`AdminUser`, 1 in 4) use 01–02; users
-  (`NormalUser`, 3 in 4) use 03–08.
-- Waits 1–3 s between actions, like a real person.
-- Picks an action. About 40% list, 40% open a document, 20% write. Admins write by
-  editing a `[LOADTEST]` document's sender and date; users write by moving one of
-  their documents to its next status. Nothing is uploaded or deleted.
-
-In the UI, **Statistics** shows each endpoint's p50/p95 and failures, and **Charts**
-shows requests/s and response time as users grow. The point where response time shoots
-up or failures start is your capacity limit. Download the CSVs from the
-**Download Data** tab for the report.
-
-Without the UI (for example, to save results for each round):
-
-```bash
-locust -f aws_deploy/locustfile.py --host https://<api-id>.execute-api.us-east-1.amazonaws.com --headless -u 40 -r 5 -t 2m --csv results/step3
-```
-
-Everything Locust creates belongs to the test accounts, so Step 4 removes it.
-
-These are the endpoints the locustfile calls:
-
-| Action | Type | Endpoint |
-|---|---|---|
-| Log in (once per simulated user) | n/a | `POST /api/v1/auth/login` with JSON `{"email", "password"}`. The response has `token` |
-| View document list | list page | `GET /api/v1/documents` |
-| Open a document | detail page | `GET /api/v1/documents/<id>` |
-| Edit a document (admin) | write | `PATCH /api/v1/documents/<id>` with JSON `{"sender", "document_date"}`, on `[LOADTEST]` documents only |
-| Update status (user) | write | `PATCH /api/v1/documents/<id>/status` with JSON `{"status": "ACKNOWLEDGED"}` |
-
-Send the token as `Authorization: Bearer <token>`. `POST /api/v1/documents` (register
-with a file upload) is a real user action too, but the class rules forbid uploads, so
-the load test doesn't call it.
+Everything the test changes belongs to the test data, so Step 4 removes it.
 
 > **Likely bottleneck:** for admins, `GET /api/v1/documents` loads the **whole**
 > collection with no pagination (`find_all()`). It gets slower as rows grow. Watch the

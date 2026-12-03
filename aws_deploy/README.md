@@ -128,6 +128,7 @@ uv run aws_deploy/loadtest_data.py seed      # 8 test accounts + 500 documents
 uv run aws_deploy/loadtest_data.py cleanup   # remove all load-test data
 uv run aws_deploy/monitoring.py check        # can CloudWatch see our resources?
 uv run aws_deploy/monitoring.py dashboard    # create the load-test dashboard
+python3 aws_deploy/run_loadtest.py --host <API URL>   # baseline + 10/20/40/80 users
 ```
 
 ---
