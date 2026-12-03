@@ -1,0 +1,3 @@
+frontend login page: 200
+GET /api/v1/documents without token: {"error": {"message": "Authentication is required"}} -> 401
+direct S3 object access: 403

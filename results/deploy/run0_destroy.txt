@@ -1,0 +1,28 @@
+Installed 8 packages in 26ms
+info: AWS Teardown Utility (V1 & V2 Serverless)
+info: AWS Connected | Account: <ACCOUNT_ID> | Region: us-east-1 | ARN: arn:aws:sts::<ACCOUNT_ID>:assumed-role/voclabs/<lab-user>
+
+The following resources will be checked and deleted:
+ - API Gateway: cs361-g3-api
+ - API Gateway: cs361-g3-v2-api
+ - Lambda Function: cs361-g3-backend
+ - Lambda Function: cs361-g3-v2-documents
+ - Lambda Function: cs361-g3-v2-search
+ - Lambda Function: cs361-g3-v2-auth
+ - S3 Document Bucket: cs361-g3-documents-<ACCOUNT_ID>
+ - S3 Frontend Bucket: cs361-g3-frontend-<ACCOUNT_ID>
+ - Cognito User Pools: cs361-g3-userpool*
+
+Type 'yes' to confirm teardown: info: Deleting API Gateway: cs361-g3-api... [Not Found / Already Deleted]
+info: Deleting API Gateway: cs361-g3-v2-api... [Done]
+info: Deleting Lambda function: cs361-g3-backend... [Not Found / Already Deleted]
+info: Deleting Lambda function: cs361-g3-v2-documents... [Done]
+info: Deleting Lambda function: cs361-g3-v2-search... [Done]
+info: Deleting Lambda function: cs361-g3-v2-auth... [Done]
+info: Checking Cognito User Pools (cs361-g3-userpool)...
+info: Deleting User Pool cs361-g3-userpool (us-east-1_W0X6fSXhs)... [Done]
+info: Deleting S3 bucket: cs361-g3-documents-<ACCOUNT_ID>... [Done]
+info: Deleting S3 bucket: cs361-g3-frontend-<ACCOUNT_ID>... [Done]
+
+info: All cloud resources (V1 & V2) have been completely removed.
+( echo yes | uv run aws_deploy/destroy.py; )  1.11s user 0.22s system 7% cpu 17.960 total

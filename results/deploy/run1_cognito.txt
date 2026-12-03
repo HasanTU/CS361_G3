@@ -1,0 +1,57 @@
+Installed 8 packages in 37ms
+============================================================
+🚀 AWS COGNITO USER POOL SETUP (LEAN & COST-FREE)
+============================================================
+info: AWS Connected | Account: <ACCOUNT_ID> | Region: us-east-1 | ARN: arn:aws:sts::<ACCOUNT_ID>:assumed-role/voclabs/<lab-user>
+info: Searching for Cognito User Pool 'cs361-g3-userpool'... [Creating New Pool]... [Created: us-east-1_BSvklM2dx]
+info: Searching for App Client 'cs361-g3-client'... [Creating New App Client]... [Created: 2kk7v61ton996jb5at2rt20id2]
+info: Created group 'ADMIN'
+info: Created group 'USER'
+
+info: Seeding test accounts in Cognito...
+ - Created user: คุณธารินี สุขสวัสดิ์ (staff1@tu.ac.th)
+   [OK] Synced display name to 'คุณธารินี สุขสวัสดิ์'
+   [OK] Attached to group 'ADMIN'
+ - Created user: อ.ดร.ปกรณ์ สุขใจ (head1@tu.ac.th)
+   [OK] Synced display name to 'อ.ดร.ปกรณ์ สุขใจ'
+   [OK] Attached to group 'USER'
+ - Created user: อ.ดร.วรินทร์ พงษ์ดี (fac_a@tu.ac.th)
+   [OK] Synced display name to 'อ.ดร.วรินทร์ พงษ์ดี'
+   [OK] Attached to group 'USER'
+ - Created user: อ.ดร.ณัฐวุฒิ ศรีวัฒน์ (fac_b@tu.ac.th)
+   [OK] Synced display name to 'อ.ดร.ณัฐวุฒิ ศรีวัฒน์'
+   [OK] Attached to group 'USER'
+ - Created user: Kasidit (admin1@tu.ac.th)
+   [OK] Synced display name to 'Kasidit'
+   [OK] Attached to group 'ADMIN'
+ - Created user: Saowaluk (admin2@tu.ac.th)
+   [OK] Synced display name to 'Saowaluk'
+   [OK] Attached to group 'ADMIN'
+ - Created user: Prapaporn (user1@tu.ac.th)
+   [OK] Synced display name to 'Prapaporn'
+   [OK] Attached to group 'USER'
+ - Created user: Songsakdi (user2@tu.ac.th)
+   [OK] Synced display name to 'Songsakdi'
+   [OK] Attached to group 'USER'
+ - Created user: Wilawan (user3@tu.ac.th)
+   [OK] Synced display name to 'Wilawan'
+   [OK] Attached to group 'USER'
+
+info: Updated .env with COGNITO_USER_POOL_ID and COGNITO_CLIENT_ID.
+
+============================================================
+🎉 COGNITO SETUP COMPLETE!
+User Pool ID : us-east-1_BSvklM2dx
+App Client ID: 2kk7v61ton996jb5at2rt20id2
+Test Users:
+ - staff1@tu.ac.th | Password: **** | Group: ADMIN
+ - head1@tu.ac.th | Password: **** | Group: USER
+ - fac_a@tu.ac.th | Password: **** | Group: USER
+ - fac_b@tu.ac.th | Password: **** | Group: USER
+ - admin1@tu.ac.th | Password: **** | Group: ADMIN
+ - admin2@tu.ac.th | Password: **** | Group: ADMIN
+ - user1@tu.ac.th | Password: **** | Group: USER
+ - user2@tu.ac.th | Password: **** | Group: USER
+ - user3@tu.ac.th | Password: **** | Group: USER
+============================================================
+uv run aws_deploy/setup_cognito.py  0.72s user 0.16s system 2% cpu 29.861 total

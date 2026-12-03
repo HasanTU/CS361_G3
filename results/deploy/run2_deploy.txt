@@ -1,0 +1,67 @@
+info: Backend V2 Serverless Deployment Initiated
+info: AWS Connected | Account: <ACCOUNT_ID> | Region: us-east-1 | ARN: arn:aws:sts::<ACCOUNT_ID>:assumed-role/voclabs/<lab-user>
+
+info: [Step 1] Setting up S3 Document Storage: cs361-g3-documents-<ACCOUNT_ID>
+info: S3 Document Bucket ready: s3://cs361-g3-documents-<ACCOUNT_ID>
+   [INFO] Applying bucket policy (LabRole-only GetObject)... [Done]
+
+info: [Step 2] Packaging Backend V2 Micro-Lambda Bundle (.zip)
+   [INFO] Installing V2 dependencies with uv...Using CPython 3.13.6 interpreter at: /tmp/claude-1000/uvcache/environments-v2/deploy-v2-2e0e85a06f7e3953/bin/python
+Resolved 9 packages in 14ms
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 9 packages in 59ms
+ + cffi==2.1.1
+ + cryptography==51.0.0
+ + dnspython==2.9.2
+ + markupsafe==3.0.4
+ + pycparser==3.12
+ + pyjwt==2.15.1
+ + pymongo==4.20.2
+ + python-dotenv==1.2.4
+ + werkzeug==3.1.9
+ [Done]
+   [INFO] Copying backend_v2 application code... [Done]
+   [INFO] Compressing into zip archive... [Done] (6.72 MB)
+
+info: [Step 3] Uploading bundle to s3://cs361-g3-documents-<ACCOUNT_ID>/deploy/lambda_v2_package.zip... [Done]
+   [INFO] Updating code for cs361-g3-v2-documents... [Done]
+   [INFO] Activating cs361-g3-v2-documents..... [Done]
+   [INFO] Updating config for cs361-g3-v2-documents... [Done]
+   [INFO] Applying config for cs361-g3-v2-documents.... [Done]
+   [INFO] Updating code for cs361-g3-v2-search... [Done]
+   [INFO] Activating cs361-g3-v2-search..... [Done]
+   [INFO] Updating config for cs361-g3-v2-search... [Done]
+   [INFO] Applying config for cs361-g3-v2-search.... [Done]
+   [INFO] Updating code for cs361-g3-v2-auth... [Done]
+   [INFO] Activating cs361-g3-v2-auth..... [Done]
+   [INFO] Updating config for cs361-g3-v2-auth... [Done]
+   [INFO] Applying config for cs361-g3-v2-auth.... [Done]
+
+info: [Step 4] Configuring API Gateway HTTP API v2 (Microservice Routes)
+   [INFO] Configuring routes for cs361-g3-v2-documents... [Done]
+   [INFO] Configuring routes for cs361-g3-v2-search... [Done]
+   [INFO] Configuring routes for cs361-g3-v2-auth... [Done]
+
+info: [Step 4] Deploying Frontend to S3 Website: cs361-g3-frontend-<ACCOUNT_ID>
+   Bucket created: s3://cs361-g3-frontend-<ACCOUNT_ID>
+   [INFO] S3 Website hosting enabled.
+   [INFO] Uploading and syncing frontend assets... [Done]
+info: S3 Static Website ready: http://cs361-g3-frontend-<ACCOUNT_ID>.s3-website-us-east-1.amazonaws.com
+
+============================================================
+🎉 BACKEND V2 SERVERLESS DEPLOYMENT COMPLETE!
+============================================================
+Website URL       : http://cs361-g3-frontend-<ACCOUNT_ID>.s3-website-us-east-1.amazonaws.com
+Staff Upload      : http://cs361-g3-frontend-<ACCOUNT_ID>.s3-website-us-east-1.amazonaws.com/html/staff_upload.html
+Lecturer View     : http://cs361-g3-frontend-<ACCOUNT_ID>.s3-website-us-east-1.amazonaws.com/html/lecturer_view.html
+Login Page        : http://cs361-g3-frontend-<ACCOUNT_ID>.s3-website-us-east-1.amazonaws.com/html/login.html
+API Gateway V2    : https://6n44y9ndd7.execute-api.us-east-1.amazonaws.com
+Microservices Active:
+  • cs361-g3-v2-documents (['ANY /api/v1/documents', 'ANY /api/v1/documents/{proxy+}'])
+  • cs361-g3-v2-search (['ANY /api/v1/search', 'ANY /api/v1/search/{proxy+}'])
+  • cs361-g3-v2-auth (['ANY /api/v1/auth', 'ANY /api/v1/auth/{proxy+}'])
+S3 Documents      : s3://cs361-g3-documents-<ACCOUNT_ID>
+============================================================
+uv run aws_deploy/deploy_v2.py  2.91s user 0.38s system 4% cpu 1:21.02 total

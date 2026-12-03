@@ -1,0 +1,7 @@
+Lambdas:
+cs361-g3-v2-search	cs361-g3-v2-documents	cs361-g3-v2-auth
+APIs:
+cs361-g3-v2-api	https://6n44y9ndd7.execute-api.us-east-1.amazonaws.com
+Buckets:
+2
+GET /api/v1/documents without token: 401

@@ -38,3 +38,33 @@ process.txt
 Thumbs.db
 .idea/
 .vscode/
+
+# Ignore Lambda build output created by aws_deploy/deploy.py and deploy_v2.py.
+.lambda_build/
+.lambda_v2_build/
+lambda_package.zip
+lambda_v2_package.zip
+*.zip
+
+# Ignore credentials and keys. Never commit AWS keys, tokens, or database URIs.
+.aws/
+credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credentials*.json
+
+# Ignore personal Claude Code settings (shared .claude/settings.json is fine).
+.claude/settings.local.json
+
+# Ignore Office and LibreOffice lock files created while a document is open.
+~$*
+.~lock.*#
+
+# Ignore Node.js dependencies if any helper scripts install them.
+node_modules/
+
+# Ignore local report drafts; the final report is submitted as a PDF.
+report/
