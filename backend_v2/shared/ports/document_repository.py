@@ -23,14 +23,29 @@ class DocumentRepositoryPort(ABC):
 
     @abstractmethod
     def find_all(
-        self, filter_criteria: Optional[dict[str, Any]] = None
-    ) -> list[Document]:
-        """Retrieve all documents matching the optional filter criteria."""
+        self,
+        filter_criteria: Optional[dict[str, Any]] = None,
+        page: int = 1,
+        page_size: int = 50,
+    ) -> tuple[list[Document], int]:
+        """Retrieve a page of documents matching the optional filter criteria.
+
+        Returns a tuple of (documents, total_count) where total_count is the
+        total number of matching documents across all pages.
+        """
         pass
 
     @abstractmethod
-    def find_by_assigned_user(self, user_sub: str) -> list[Document]:
-        """Retrieve all documents whose assigned_to list contains the given Cognito sub (exact match)."""
+    def find_by_assigned_user(
+        self,
+        user_sub: str,
+        page: int = 1,
+        page_size: int = 50,
+    ) -> tuple[list[Document], int]:
+        """Retrieve a page of documents assigned to the given Cognito sub.
+
+        Returns a tuple of (documents, total_count).
+        """
         pass
 
     @abstractmethod

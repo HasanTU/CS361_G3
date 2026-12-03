@@ -102,11 +102,16 @@ class DocumentUseCases:
         self,
         caller_sub: str,
         is_admin: bool = False,
-    ) -> list[Document]:
-        """List documents based on user roles (Admins see all; Users see assigned)."""
+        page: int = 1,
+        page_size: int = 50,
+    ) -> tuple[list[Document], int]:
+        """List documents based on user roles (Admins see all; Users see assigned).
+
+        Returns a tuple of (documents, total_count).
+        """
         if is_admin:
-            return self._repo.find_all()
-        return self._repo.find_by_assigned_user(caller_sub)
+            return self._repo.find_all(page=page, page_size=page_size)
+        return self._repo.find_by_assigned_user(caller_sub, page=page, page_size=page_size)
 
     def get_document_details(
         self,

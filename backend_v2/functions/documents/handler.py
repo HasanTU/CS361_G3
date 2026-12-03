@@ -150,10 +150,29 @@ def lambda_handler(event: dict[str, Any], context: Any = None) -> dict[str, Any]
         # 3. Route Dispatch
         # GET /api/v1/documents - List documents
         if method == "GET" and (raw_path == "/api/v1/documents" or raw_path == "/api/v1/documents/"):
-            documents = use_cases.list_documents(caller_sub=caller.sub, is_admin=caller.is_admin)
+            params = event.get("queryStringParameters") or {}
+            try:
+                page = max(1, int(params.get("page", 1)))
+            except (TypeError, ValueError):
+                page = 1
+            try:
+                page_size = min(100, max(1, int(params.get("page_size", 50))))
+            except (TypeError, ValueError):
+                page_size = 50
+
+            documents, total = use_cases.list_documents(
+                caller_sub=caller.sub,
+                is_admin=caller.is_admin,
+                page=page,
+                page_size=page_size,
+            )
             return _json_response(200, {
                 "documents": [d.to_dict() for d in documents],
                 "count": len(documents),
+                "total": total,
+                "page": page,
+                "page_size": page_size,
+                "total_pages": -(-total // page_size),
             })
 
         # POST /api/v1/documents - Register document (Admin only)

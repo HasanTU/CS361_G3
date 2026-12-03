@@ -1,0 +1,22 @@
+8. V3: ป้องกัน Operation
+
+- Operation ที่ต้อง Login: ดู ค้นหา เปิดดู ดาวน์โหลด สร้าง แก้ไข และลบเอกสาร
+- ADMIN: เข้าถึงเอกสารทั้งหมด และจัดการเอกสารได้
+- USER: เข้าถึงเฉพาะเอกสารที่ receiver ตรงกับ name ของตนเอง
+- ผู้ไม่ Login: เข้าถึงไม่ได้
+- Login: ใช้ Email และ Password ตรวจสอบกับ MongoDB users ผ่าน POST /api/v1/auth/login และใช้ Flask Session
+- ตรวจ Authorization: Backend ที่ documents.py, search.py และ auth.py
+- Negative Test:
+  - ไม่ Login → 401
+  - User ดูเอกสารของผู้อื่น → 404
+  - User สร้าง/แก้ไข/ลบเอกสาร → 403
+  - Admin ดูเอกสารทั้งหมด → 200
+- บริการที่ใช้:
+  - Amazon Cognito: ยืนยันตัวตนผู้ใช้ผ่าน User Pool ตรวจ Email/Password และออก JWT Token ให้ Client
+  - Backend: ตรวจสอบ JWT Token จาก Cognito โดยตรวจลายเซ็น วันหมดอายุ Issuer และสิทธิ์ของผู้ใช้ก่อนเรียก API
+  - Cognito Groups/Claims: ระบุบทบาท ADMIN หรือ USER เพื่อใช้ทำ RBAC
+  - MongoDB Atlas: เก็บ Profile ผู้ใช้ เช่น name, email, role และเก็บข้อมูลเอกสาร/receiver โดยไม่เก็บ Password ของผู้ใช้
+  - Backend ใช้ name และ role จาก Cognito/Atlas เพื่อตรวจสิทธิ์การเข้าถึงเอกสาร
+  - Flask-CORS: อนุญาตให้ Frontend เรียก Backend พร้อมส่ง JWT Token
+  - ช่วง Mock Test ยังใช้ MongoDB users และ Flask Session; เมื่อเชื่อมต่อจริงให้ Cognito เป็นผู้ยืนยันตัวตนหลัก
+- งานถัดไป: เพิ่ม Automated Test และทดสอบกรณี Admin/User โดยทีม Backend และ QA

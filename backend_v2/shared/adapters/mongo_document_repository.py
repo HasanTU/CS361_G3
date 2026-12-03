@@ -50,6 +50,8 @@ class MongoDocumentRepository(DocumentRepositoryPort):
                 else self._client.get_default_database()
             )
             self._collection = db["documents"]
+            # Ensure index exists for paginated assigned_to queries
+            self._collection.create_index("assigned_to", name="idx_assigned_to", background=True)
         return self._collection
 
     @staticmethod
@@ -172,32 +174,45 @@ class MongoDocumentRepository(DocumentRepositoryPort):
             return None
 
     def find_all(
-        self, filter_criteria: Optional[dict[str, Any]] = None
-    ) -> list[Document]:
-        """Retrieve all documents matching the optional filter criteria."""
+        self,
+        filter_criteria: Optional[dict[str, Any]] = None,
+        page: int = 1,
+        page_size: int = 50,
+    ) -> tuple[list[Document], int]:
+        """Retrieve a page of documents matching the optional filter criteria."""
         query = dict(filter_criteria or {})
-        cursor = self.collection.find(query)
+        skip = (page - 1) * page_size
+        total = self.collection.count_documents(query)
+        cursor = self.collection.find(query).skip(skip).limit(page_size)
         docs = []
         for record in cursor:
             try:
                 docs.append(self._to_domain(record))
             except Exception as err:
                 print(f"[REPO_WARN] Skipped malformed record {record.get('_id')}: {err}")
-        return docs
+        return docs, total
 
-    def find_by_assigned_user(self, user_sub: str) -> list[Document]:
-        """Retrieve all documents whose assigned_to list contains the given Cognito sub (exact match)."""
+    def find_by_assigned_user(
+        self,
+        user_sub: str,
+        page: int = 1,
+        page_size: int = 50,
+    ) -> tuple[list[Document], int]:
+        """Retrieve a page of documents assigned to the given Cognito sub."""
         if not isinstance(user_sub, str) or not user_sub.strip():
-            return []
+            return [], 0
 
-        cursor = self.collection.find({"assigned_to": user_sub.strip()})
+        query = {"assigned_to": user_sub.strip()}
+        skip = (page - 1) * page_size
+        total = self.collection.count_documents(query)
+        cursor = self.collection.find(query).skip(skip).limit(page_size)
         docs = []
         for record in cursor:
             try:
                 docs.append(self._to_domain(record))
             except Exception as err:
                 print(f"[REPO_WARN] Skipped malformed record {record.get('_id')}: {err}")
-        return docs
+        return docs, total
 
     def create(self, document: Document) -> Document:
         """Insert a new Document entity into MongoDB and populate its generated ID."""
