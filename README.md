@@ -4,6 +4,15 @@
 
 Read [project-context.md](project-context.md) before developing. It contains the project requirements, user roles, technical stack, database information, cloud architecture, and folder structure.
 
+## Code Architecture
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full code architecture including:
+- Overall system diagram (Local vs Production)
+- Backend V1 (Flask) — routes, services, models
+- Backend V2 (Lambda) — clean architecture, ports & adapters, auth flow
+- Frontend structure
+- Data flow diagrams for registration and retrieval
+
 ## Setup Guide
 
 ### 1. Start Docker
